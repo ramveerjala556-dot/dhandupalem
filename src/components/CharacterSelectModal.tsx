@@ -26,7 +26,6 @@ export const CharacterSelectModal: React.FC<CharacterSelectModalProps> = ({
 }) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editNameText, setEditNameText] = useState<string>('');
-  const [previewTrackId, setPreviewTrackId] = useState<string | null>(null);
 
   const selectedChar = characters.find((c) => c.id === selectedId) || characters[0];
 

@@ -49,7 +49,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   // Score display
   const [currentScore, setCurrentScore] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [isReady, setIsReady] = useState<boolean>(true);
 
   // References to keep 60 FPS loop decoupled from React state updates
   const stateRef = useRef({
@@ -118,7 +117,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     if (stateRef.current.isReady) {
       stateRef.current.isReady = false;
-      setIsReady(false);
     }
 
     const diff = getDifficultyConfig(propsRef.current.settings.difficulty, stateRef.current.score);
@@ -196,7 +194,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Adjust bird initial X
       birdRef.current.x = Math.min(130, rect.width * 0.28);
@@ -515,13 +513,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.lineTo(width, groundY);
       ctx.stroke();
 
-      // 8. The Playable Character (Friend Face + Animated Bird Wings & Body)
+      // 8. The Playable Character (Unobstructed Friend Face + Beak & Tail)
       const bird = birdRef.current;
       ctx.save();
       ctx.translate(bird.x, bird.y);
       ctx.rotate(bird.rotation);
 
-      const wingFlap = Math.sin(stateRef.current.wingFlapPhase) * 0.45;
       const themeColor = propsRef.current.character.themeColor;
       const accentColor = propsRef.current.character.accentColor;
 
